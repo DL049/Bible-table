@@ -19,7 +19,7 @@ const MAX_USERS = 200;
 const MAX_DOCS = 5000;
 const WRITES_PER_MINUTE = 240;       // per person; ordinary use is a few a minute
 
-const TYPES = { ".html": "text/html; charset=utf-8", ".js": "text/javascript; charset=utf-8", ".json": "application/json; charset=utf-8", ".svg": "image/svg+xml", ".webmanifest": "application/manifest+json", ".css": "text/css; charset=utf-8" };
+const TYPES = { ".html": "text/html; charset=utf-8", ".js": "text/javascript; charset=utf-8", ".json": "application/json; charset=utf-8", ".svg": "image/svg+xml", ".png": "image/png", ".webmanifest": "application/manifest+json", ".css": "text/css; charset=utf-8" };
 // Only the page, the files it names, and the scripture data are ever served.
 const DATA_FILES = ["bible.json", "kjv.json", "simp.json", "xref.json"];
 function appFiles() {
@@ -27,7 +27,7 @@ function appFiles() {
   const named = [...page.matchAll(/<(?:script src|link rel="stylesheet" href)="([A-Za-z0-9_\-./]+\.(?:js|css))"/g)].map(m => m[1]).filter(f => !f.includes(".."));
   return new Set([...named, ...DATA_FILES]);
 }
-const HOST_FILES = ["selfhost.js", "account.js", "sw.js", "manifest.webmanifest", "icon.svg"];
+const HOST_FILES = ["selfhost.js", "account.js", "sw.js", "manifest.webmanifest", "icon.svg", "icon-192.png", "icon-512.png", "icon-maskable-512.png", "apple-touch-icon.png"];
 const MAX_SESSIONS = 8;              // devices per person
 const DEVICE_CODE_MINUTES = 10;
 
@@ -294,7 +294,7 @@ function createServer({ dataDir, invite, trustProxy = false, log = () => {} }) {
     const name = url.pathname === "/" ? "index.html" : url.pathname.slice(1);
     if (name === "index.html") {
       const page = fs.readFileSync(path.join(APP_DIR, "index.html"), "utf8")
-        .replace('<script src="js/core/app.js"></script>', '<link rel="manifest" href="manifest.webmanifest">\n<link rel="icon" href="icon.svg">\n<script src="selfhost.js"></script>\n<script src="js/core/app.js"></script>')
+        .replace('<script src="js/core/app.js"></script>', '<link rel="manifest" href="manifest.webmanifest">\n<link rel="icon" href="icon.svg">\n<link rel="apple-touch-icon" href="apple-touch-icon.png">\n<meta name="theme-color" content="#f6f6f3">\n<meta name="mobile-web-app-capable" content="yes">\n<meta name="apple-mobile-web-app-title" content="同讀聖經">\n<script src="selfhost.js"></script>\n<script src="js/core/app.js"></script>')
         .replace('<script src="js/boot.js"></script>', '<script src="account.js"></script>\n<script src="js/boot.js"></script>');
       return send(res, 200, "<!doctype html>\n" + page, TYPES[".html"], { "cache-control": "no-cache", "content-security-policy": CSP });
     }
