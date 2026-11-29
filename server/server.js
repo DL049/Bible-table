@@ -294,7 +294,9 @@ function createServer({ dataDir, invite, trustProxy = false, log = () => {} }) {
     const name = url.pathname === "/" ? "index.html" : url.pathname.slice(1);
     if (name === "index.html") {
       const page = fs.readFileSync(path.join(APP_DIR, "index.html"), "utf8")
-        .replace('<script src="js/core/app.js"></script>', '<link rel="manifest" href="manifest.webmanifest">\n<link rel="icon" href="icon.svg">\n<link rel="apple-touch-icon" href="apple-touch-icon.png">\n<meta name="theme-color" content="#f6f6f3">\n<meta name="mobile-web-app-capable" content="yes">\n<meta name="apple-mobile-web-app-title" content="同讀聖經">\n<script src="selfhost.js"></script>\n<script src="js/core/app.js"></script>')
+        // the manifest and icons must sit in the <head> (before the first visible element), or browsers ignore them
+        .replace("<title>", '<link rel="manifest" href="manifest.webmanifest">\n<link rel="icon" href="icon.svg">\n<link rel="apple-touch-icon" href="apple-touch-icon.png">\n<meta name="theme-color" content="#f6f6f3">\n<meta name="mobile-web-app-capable" content="yes">\n<meta name="apple-mobile-web-app-title" content="同讀聖經">\n<title>')
+        .replace('<script src="js/core/app.js"></script>', '<script src="selfhost.js"></script>\n<script src="js/core/app.js"></script>')
         .replace('<script src="js/boot.js"></script>', '<script src="account.js"></script>\n<script src="js/boot.js"></script>');
       return send(res, 200, "<!doctype html>\n" + page, TYPES[".html"], { "cache-control": "no-cache", "content-security-policy": CSP });
     }
