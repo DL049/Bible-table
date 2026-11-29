@@ -151,4 +151,4 @@ node server/admin.js backup 備份.json --data ./data
 | 朗讀沒有聲音 | 檢查靜音鍵和音量；裝置要有中文語音；用系統瀏覽器開 |
 | 忘記登入 | 擁有者補發一次性代碼，見 [deploy/PI.md](../deploy/PI.md#忘記登入換手機) |
 
-> Windows 啟動腳本和直接執行已實際跑過；Docker、樹莓派腳本、Caddy、nginx **還沒在真實環境驗證過**，遇到問題歡迎開 issue。
+> Windows 啟動腳本和直接執行已實際跑過，Docker 由 GitHub 自動測試建置並啟動；樹莓派腳本、Caddy、nginx **還沒在真實環境驗證過**，遇到問題歡迎開 issue。
