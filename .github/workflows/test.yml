@@ -1,0 +1,21 @@
+name: test
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  server:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        node: [18, 22]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: ${{ matrix.node }}
+      - name: Syntax and file references
+        run: npm run check
+      - name: Server tests
+        run: npm test
+      - name: Shell scripts parse
+        run: sh -n deploy/install-pi.sh && sh -n deploy/backup.sh

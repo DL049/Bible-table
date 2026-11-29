@@ -1,0 +1,7 @@
+data/
+web/_test.html
+web/_local.html
+*.tmp
+*.env
+backups/
+node_modules/

@@ -1,0 +1,13 @@
+{
+  "name": "bible-table",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Read the Bible together: reading plans, check-ins, sharing and prayer. Self-hostable.",
+  "scripts": {
+    "start": "node server/server.js",
+    "test": "node --test tests/server.test.js",
+    "check": "node tools/check.js",
+    "test-pages": "node tools/make-test-pages.js"
+  },
+  "engines": { "node": ">=18" }
+}

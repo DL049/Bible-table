@@ -1,0 +1,7 @@
+# Caddy gets and renews the HTTPS certificate by itself.
+bible.example.com {
+	reverse_proxy 127.0.0.1:8080 {
+		# send live updates at once
+		flush_interval -1
+	}
+}

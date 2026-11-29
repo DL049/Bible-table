@@ -1,0 +1,15 @@
+# INVITE_CODE="a long code of your own" docker compose up -d
+services:
+  bible-table:
+    build: .
+    restart: unless-stopped
+    environment:
+      INVITE_CODE: ${INVITE_CODE:?set INVITE_CODE}
+      # set to "private" when a reverse proxy or tunnel container sits in front
+      TRUST_PROXY: ${TRUST_PROXY:-}
+    ports:
+      - "127.0.0.1:8080:8080"
+    volumes:
+      - bible-table-data:/data
+volumes:
+  bible-table-data:
