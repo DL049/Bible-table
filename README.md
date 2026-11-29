@@ -17,9 +17,13 @@
 
 ## 快速開始
 
-需要 Node.js 18 以上。
+**第一次架設請照 [架設教學](docs/SETUP.md) 一步一步做**（Windows、Mac、樹莓派、Docker、對外開放、邀請朋友）。
+
+熟悉的話：需要 Node.js 18 以上。
 
 ```sh
+git clone https://github.com/DL049/bible-table.git
+cd bible-table
 INVITE_CODE="換成你自己的一長串邀請碼" npm start
 ```
 
