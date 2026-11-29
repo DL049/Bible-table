@@ -1,0 +1,18 @@
+name: 回報問題 / Bug report
+description: 有東西壞了或行為不對
+labels: [bug]
+body:
+  - type: textarea
+    attributes:
+      label: 發生了什麼 / What happened
+      description: 做了什麼、預期看到什麼、實際看到什麼。請不要貼邀請碼、私人筆記或伺服器資料。
+    validations:
+      required: true
+  - type: input
+    attributes:
+      label: 裝置與瀏覽器 / Device and browser
+      description: app 裡「工具 → 裝置與回報」可以複製
+  - type: dropdown
+    attributes:
+      label: 架設方式 / How it is hosted
+      options: [Windows, Mac／Linux, 樹莓派, Docker, 靜態網頁, 其他]

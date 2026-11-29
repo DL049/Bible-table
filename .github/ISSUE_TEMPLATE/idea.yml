@@ -1,0 +1,13 @@
+name: 功能建議 / Feature idea
+description: 想加什麼、改什麼
+labels: [enhancement]
+body:
+  - type: textarea
+    attributes:
+      label: 遇到的情境 / The situation
+      description: 什麼時候、誰、想做什麼卻做不到
+    validations:
+      required: true
+  - type: textarea
+    attributes:
+      label: 你想像的做法 / What you have in mind

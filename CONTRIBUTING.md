@@ -1,5 +1,7 @@
 # 參與開發
 
+歡迎 issue 和 pull request。送出的程式以本專案的 [MIT 授權](LICENSE) 釋出。
+
 先讀 [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md)。
 
 ## 原則

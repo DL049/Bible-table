@@ -19,3 +19,16 @@ jobs:
         run: npm test
       - name: Shell scripts parse
         run: sh -n deploy/install-pi.sh && sh -n deploy/backup.sh
+  docker:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build the image and start it
+        env:
+          INVITE_CODE: ci-only-invite-code
+        run: docker compose up -d --build
+      - name: The app answers
+        run: curl -fsS --retry 20 --retry-delay 1 --retry-all-errors http://127.0.0.1:8080/api/health && curl -fsS -o /dev/null http://127.0.0.1:8080/
+      - name: Logs when something failed
+        if: failure()
+        run: docker compose logs

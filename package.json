@@ -2,6 +2,12 @@
   "name": "bible-table",
   "version": "1.0.0",
   "private": true,
+  "license": "MIT",
+  "author": "Delon Lee",
+  "homepage": "https://github.com/DL049/bible-table#readme",
+  "repository": { "type": "git", "url": "git+https://github.com/DL049/bible-table.git" },
+  "bugs": "https://github.com/DL049/bible-table/issues",
+  "keywords": ["bible", "reading-plan", "self-hosted", "pwa", "chinese", "small-group"],
   "description": "Read the Bible together: reading plans, check-ins, sharing and prayer. Self-hostable.",
   "scripts": {
     "start": "node server/server.js",

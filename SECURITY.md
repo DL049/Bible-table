@@ -23,4 +23,5 @@
 
 ## 回報問題
 
-請不要把弱點細節貼在公開的 issue；用專案維護者提供的私下聯絡方式回報。（公開發布前請在此填上。）
+請不要把弱點細節貼在公開的 issue。到本儲存庫的 **Security → Report a vulnerability** 私下回報
+（<https://github.com/DL049/bible-table/security/advisories/new>）。
